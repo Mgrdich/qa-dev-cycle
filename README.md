@@ -25,8 +25,9 @@ Then ask Claude Code to "run a QA/dev cycle on <feature>" or "play QA against ou
 
 - `.claude-plugin/plugin.json`: plugin manifest
 - `.claude-plugin/marketplace.json`: marketplace manifest, so this repo can be added as a marketplace
+- `agents/qa.md`, `agents/triage.md`, `agents/developer.md`: the QA, triage and developer subagents (role, rules, output format, allowed tools)
 - `skills/qa-dev-cycle/SKILL.md`: the coordinator procedure and rules
-- `skills/qa-dev-cycle/templates/`: briefs for the QA, triage and developer agents, and the verify message
+- `skills/qa-dev-cycle/templates/`: per-run prompts for the QA, triage and developer agents, and the verify message
 - `skills/qa-dev-cycle/scripts/ingest.py`: adds a QA agent's JSON tickets to `tickets.json`
 - `skills/qa-dev-cycle/scripts/board.py`: renders `tickets.json` as a board page (`site/index.html`)
 
@@ -39,7 +40,7 @@ claude plugin validate .
 
 ## Guardrails
 
-QA agents never edit the repo, developer agents never commit, only one developer writes a given file at a time, and paid or live calls stay within a budget you set.
+QA and triage agents have no file-editing tools (they can still run commands with Bash to test, and are told not to change the repo), developer agents never commit, only one developer writes a given file at a time, and paid or live calls stay within a budget you set.
 
 ## License
 
